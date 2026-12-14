@@ -1,0 +1,28 @@
+[
+  {"hebrew":"את","hebrewNikud":"אֵת","translit":"эт","translitEn":"et","ru":"(прямое дополнение)","en":"(direct object marker)","pos":"prep","level":1,"emoji":"🎯","topic":"general"},
+  {"hebrew":"ב","hebrewNikud":"בְּ","translit":"бе","translitEn":"be","ru":"в, на","en":"in, at, on","pos":"prep","level":1,"emoji":"📍","topic":"general"},
+  {"hebrew":"ל","hebrewNikud":"לְ","translit":"ле","translitEn":"le","ru":"к, для","en":"to, for","pos":"prep","level":1,"emoji":"➡️","topic":"general"},
+  {"hebrew":"על","hebrewNikud":"עַל","translit":"аль","translitEn":"al","ru":"на, о, про","en":"on, about","pos":"prep","level":1,"emoji":"🔝","topic":"general"},
+  {"hebrew":"עם","hebrewNikud":"עִם","translit":"им","translitEn":"im","ru":"с, вместе с","en":"with","pos":"prep","level":1,"emoji":"🤝","topic":"communication"},
+  {"hebrew":"של","hebrewNikud":"שֶׁל","translit":"шель","translitEn":"shel","ru":"(принадлежность), из","en":"of, belonging to","pos":"prep","level":1,"emoji":"🔗","topic":"general"},
+  {"hebrew":"אחרי","hebrewNikud":"אַחֲרֵי","translit":"ахарэй","translitEn":"acharey","ru":"после, за","en":"after, behind","pos":"prep","level":2,"emoji":"⏭️","topic":"time"},
+  {"hebrew":"אל","hebrewNikud":"אֶל","translit":"эль","translitEn":"el","ru":"к, в (направление)","en":"to, toward","pos":"prep","level":2,"emoji":"👉","topic":"travel"},
+  {"hebrew":"בין","hebrewNikud":"בֵּין","translit":"бэйн","translitEn":"bein","ru":"между","en":"between, among","pos":"prep","level":2,"emoji":"↔️","topic":"general"},
+  {"hebrew":"כמו","hebrewNikud":"כְּמוֹ","translit":"кмо","translitEn":"kmo","ru":"как, словно","en":"like, as","pos":"prep","level":2,"emoji":"🟰","topic":"general"},
+  {"hebrew":"ליד","hebrewNikud":"לְיַד","translit":"леяд","translitEn":"leyad","ru":"около, рядом с","en":"near, next to","pos":"prep","level":2,"emoji":"📌","topic":"city"},
+  {"hebrew":"לפני","hebrewNikud":"לִפְנֵי","translit":"лифнэй","translitEn":"lifney","ru":"перед, до","en":"before, in front of","pos":"prep","level":2,"emoji":"⏮️","topic":"time"},
+  {"hebrew":"מ","hebrewNikud":"מִ","translit":"ми","translitEn":"mi","ru":"из, от","en":"from","pos":"prep","level":2,"emoji":"🛫","topic":"travel"},
+  {"hebrew":"עד","hebrewNikud":"עַד","translit":"ад","translitEn":"ad","ru":"до","en":"until, up to","pos":"prep","level":2,"emoji":"🛑","topic":"time"},
+  {"hebrew":"אצל","hebrewNikud":"אֵצֶל","translit":"эцель","translitEn":"etzel","ru":"у (кого-либо)","en":"at (someone's place)","pos":"prep","level":3,"emoji":"🏠","topic":"home"},
+  {"hebrew":"בלי","hebrewNikud":"בְּלִי","translit":"бли","translitEn":"bli","ru":"без","en":"without","pos":"prep","level":3,"emoji":"🚫","topic":"general"},
+  {"hebrew":"בשביל","hebrewNikud":"בִּשְׁבִיל","translit":"бишвиль","translitEn":"bishvil","ru":"для, ради","en":"for, in order to","pos":"prep","level":3,"emoji":"🎁","topic":"general"},
+  {"hebrew":"בתוך","hebrewNikud":"בְּתוֹךְ","translit":"бетох","translitEn":"betoch","ru":"внутри, в","en":"inside, within","pos":"prep","level":3,"emoji":"📦","topic":"home"},
+  {"hebrew":"מול","hebrewNikud":"מוּל","translit":"муль","translitEn":"mul","ru":"напротив","en":"opposite, facing","pos":"prep","level":3,"emoji":"🔄","topic":"city"},
+  {"hebrew":"מתחת","hebrewNikud":"מִתַּחַת","translit":"митахат","translitEn":"mitachat","ru":"под","en":"under, beneath","pos":"prep","level":3,"emoji":"⬇️","topic":"home"},
+  {"hebrew":"במקום","hebrewNikud":"בִּמְקוֹם","translit":"бимком","translitEn":"bimkom","ru":"вместо","en":"instead of","pos":"prep","level":4,"emoji":"🔀","topic":"general"},
+  {"hebrew":"למרות","hebrewNikud":"לַמְרוֹת","translit":"ламрот","translitEn":"lamrot","ru":"несмотря на","en":"despite, in spite of","pos":"prep","level":4,"emoji":"🛡️","topic":"general"},
+  {"hebrew":"אודות","hebrewNikud":"אוֹדוֹת","translit":"одот","translitEn":"odot","ru":"о, относительно","en":"about, regarding","pos":"prep","level":5,"emoji":"📖","topic":"communication"},
+  {"hebrew":"לקראת","hebrewNikud":"לִקְרַאת","translit":"ликрат","translitEn":"likrat","ru":"навстречу, накануне, к","en":"toward, ahead of","pos":"prep","level":5,"emoji":"🌅","topic":"time"}
+]
+
+

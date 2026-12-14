@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5ede0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Иврит · Чтение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hebrew_theme_v1');}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap-top">
+    <div class="wrap-tools header-tools">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
+        <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
+        <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
+      </div>
+      <button class="tool-btn" id="btn-theme" type="button" aria-label="Тема">🌙</button>
+      <button class="tool-btn" id="btn-settings" type="button" aria-label="Настройки">⚙️</button>
+    </div>
+    <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="wrap-word heb" dir="rtl">קריאה</div>
+  <div class="title" id="app-title" data-i18n="appTitle">Иврит · Чтение</div>
+  <div class="wrap-rule"></div>
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="read" data-i18n="tabRead">Чтение</div>
+    <div class="tab" data-tab="train" data-i18n="tabTrain">Тренировка</div>
+    <div class="tab" data-tab="translate" data-i18n="tabTranslate">Перевод</div>
+    <div class="tab" data-tab="progress" data-i18n="tabProgress">Прогресс</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0 / 0</div>
+    <div class="auto-badge" id="train-badge" title="В тренажёре">🎓 0</div>
+  </div>
+</header>
+
+<main id="screen-read" class="screen active"></main>
+<main id="screen-train" class="screen"></main>
+<main id="screen-translate" class="screen"></main>
+<main id="screen-progress" class="screen">
+  <div class="subtabs" id="progress-subtabs">
+    <div class="subtab active" data-sub="mistakes" data-i18n="subMistakes">Ошибки</div>
+    <div class="subtab" data-sub="stats" data-i18n="subStats">Статистика</div>
+  </div>
+  <div id="progress-body"></div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title" data-i18n="settingsTitle">Настройки</div>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/sentences_easy.js"></script>
+<script src="js/sentences_normal.js"></script>
+<script src="js/sentences_hard.js"></script>
+<script src="js/data.js"></script>
+<script src="js/normalize.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

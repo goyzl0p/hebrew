@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5ede0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Иврит · Алфавит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew&display=swap">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hebrew_theme_v1');}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap-top">
+    <div class="wrap-tools">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
+        <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
+        <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
+      </div>
+      <button class="tool-btn" id="btn-settings" type="button" title="Настройки" aria-label="Настройки">⚙️</button>
+    </div>
+    <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="wrap-head">
+    <div class="title" id="app-title" data-i18n="appTitle">Иврит · Алфавит</div>
+    <div class="wrap-word heb" dir="rtl">אלפבית</div>
+  </div>
+  <div class="wrap-rule"></div>
+  <div class="tabs">
+    <div class="tab active" id="tab-quiz" role="tab" data-i18n="tabQuiz">Квиз</div>
+    <div class="tab" id="tab-alpha" role="tab" data-i18n="tabAlpha">Алфавит</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar" title="Освоенные буквы"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0 / 22</div>
+  </div>
+</header>
+
+<main id="screen-quiz" class="active">
+  <div class="subtabs">
+    <div class="subtab active" data-mode="name" role="tab" data-i18n="names">Имена букв</div>
+    <div class="subtab" data-mode="sound" role="tab" data-i18n="sounds">Звуки</div>
+  </div>
+
+  <div class="quiz-card" id="quiz-card">
+    <div class="quiz-glyph" id="quiz-glyph" dir="rtl">א</div>
+    <div class="quiz-answer" id="quiz-answer"></div>
+  </div>
+
+  <input id="quiz-input" class="quiz-input" type="text"
+         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+         enterkeyhint="done" lang="ru" dir="ltr">
+
+  <div class="quiz-actions">
+    <button class="audio-btn" id="btn-skip" type="button" data-i18n="showAnswer">Показать ответ</button>
+    <button class="audio-btn check-btn" id="btn-check" type="button" data-i18n="checkAnswer" style="display:none;">Проверить</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num" id="stat-score">0</div><div class="stat-label" data-i18n="score">Очки</div></div>
+    <div class="stat"><div class="stat-num" id="stat-streak">0</div><div class="stat-label" data-i18n="streak">Серия</div></div>
+    <div class="stat"><div class="stat-num" id="stat-best">0</div><div class="stat-label" data-i18n="best">Рекорд</div></div>
+  </div>
+
+  <div class="session-rate" id="session-rate">Точность сессии: —</div>
+</main>
+
+<main id="screen-alpha">
+  <div class="dict-selected-info" id="alpha-info">Освоено 0 из 22 · точность —</div>
+  <div class="dict-controls">
+    <button class="dict-btn" id="btn-sort" type="button">↕️ По порядку</button>
+    <button class="dict-btn" id="btn-alpha-finals" type="button">Софитные: выкл</button>
+  </div>
+
+  <div class="alpha-section-title" data-i18n="basicLetters">22 основные буквы</div>
+  <div class="alpha-grid" id="alpha-grid-basic"></div>
+
+  <div class="alpha-section-title"><span data-i18n="finalForms">5 софитных форм</span> <span class="title-note" data-i18n="titleNote">(в конце слова)</span></div>
+  <div class="alpha-grid" id="alpha-grid-finals"></div>
+
+  <div class="alpha-section-title" data-i18n="nikudTableTitle">Огласовки</div>
+  <div class="nikud-table" id="nikud-table"></div>
+
+  <div class="alpha-tip" data-i18n="alphaTip">Цвет рамки показывает точность твоих ответов по этой букве.</div>
+</main>
+
+<div class="sheet" id="settings-sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span data-i18n="settingsTitle">Настройки</span>
+      <button class="sheet-close" id="settings-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section-title" data-i18n="themeTitle">Тема</div>
+      <div class="seg" id="theme-seg">
+        <button type="button" data-theme-mode="light" data-i18n="themeLightShort">Светлая</button>
+        <button type="button" data-theme-mode="dark" data-i18n="themeDarkShort">Тёмная</button>
+        <button type="button" data-theme-mode="system" data-i18n="themeSystem">Системная</button>
+      </div>
+
+      <div class="sheet-section-title" data-i18n="modeTitle">Режим</div>
+      <div id="timer-controls">
+        <div class="setting-row">
+          <label for="time-limit"><span data-i18n="timePerLetter">Время на букву:</span> <b id="time-label">4.0 с</b></label>
+          <input id="time-limit" type="range" min="1" max="10" step="0.5" value="4">
+        </div>
+        <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      </div>
+      <div class="timer-note" id="timer-note" data-i18n="timerNote">Без таймера — отвечай в своём темпе</div>
+      <div class="settings-btns">
+        <button class="toggle-btn" id="btn-finals" type="button">Софитные: выкл</button>
+        <button class="toggle-btn" id="btn-script" type="button">Шрифт: печатный</button>
+        <button class="toggle-btn" id="btn-nikud" type="button">Никуд: выкл</button>
+        <button class="toggle-btn" id="btn-timer" type="button">Таймер: выкл</button>
+        <button class="toggle-btn" id="btn-autocheck" type="button">Автопринятие: вкл</button>
+      </div>
+      <div class="timer-note" id="nikud-note" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <button class="reset-btn" id="btn-reset" type="button" data-i18n="reset">Сбросить прогресс</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

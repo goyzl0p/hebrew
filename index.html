@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Иврит · Тренажёры</title>
+<link rel="preload" href="fonts/FrankRuhl-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hebrew_theme_v1');}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <div class="topbar">
+      <div class="tools">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
+          <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
+          <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
+        </div>
+        <button class="theme-btn" id="btn-theme" type="button" title="Тёмная тема" aria-label="Тёмная тема">🌙</button>
+      </div>
+      <div class="squares" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="word heb" dir="rtl">עברית</div>
+    <div class="subtitle" data-i18n="subtitle">Тренажёры</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="band" aria-hidden="true"><div class="track"><span>א &nbsp; ב &nbsp; ג &nbsp; ד &nbsp; ה &nbsp; ו &nbsp; ז &nbsp; ח &nbsp; ט &nbsp; י &nbsp;</span><span>א &nbsp; ב &nbsp; ג &nbsp; ד &nbsp; ה &nbsp; ו &nbsp; ז &nbsp; ח &nbsp; ט &nbsp; י &nbsp;</span><span>א &nbsp; ב &nbsp; ג &nbsp; ד &nbsp; ה &nbsp; ו &nbsp; ז &nbsp; ח &nbsp; ט &nbsp; י &nbsp;</span><span>א &nbsp; ב &nbsp; ג &nbsp; ד &nbsp; ה &nbsp; ו &nbsp; ז &nbsp; ח &nbsp; ט &nbsp; י &nbsp;</span></div></div>
+
+  <main class="list">
+    <a class="item" style="--i:0" href="alphabet_trainer/">
+      <span class="icon heb">א</span>
+      <span class="name" data-i18n="alphabetName">Алфавит</span>
+      <span class="chev">→</span>
+    </a>
+    <a class="item" style="--i:1" href="hebrew_words/">
+      <span class="icon heb">ב</span>
+      <span class="name" data-i18n="wordsName">576 слов</span>
+      <span class="chev">→</span>
+    </a>
+    <a class="item" style="--i:2" href="pronouns_trainer/">
+      <span class="icon heb">ה</span>
+      <span class="name" data-i18n="pronounsName">Местоимения</span>
+      <span class="chev">→</span>
+    </a>
+    <a class="item" style="--i:3" href="hebrew_reading/">
+      <span class="icon heb">ק</span>
+      <span class="name" data-i18n="readingName">Чтение</span>
+      <span class="chev">→</span>
+    </a>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

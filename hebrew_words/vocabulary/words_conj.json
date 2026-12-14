@@ -1,0 +1,18 @@
+[
+  {"hebrew":"או","hebrewNikud":"אוֹ","translit":"о","translitEn":"o","ru":"или","en":"or","pos":"conj","level":1,"emoji":"⚖️","topic":"general"},
+  {"hebrew":"ו","hebrewNikud":"וְ","translit":"ве","translitEn":"ve","ru":"и, а","en":"and","pos":"conj","level":1,"emoji":"➕","topic":"general"},
+  {"hebrew":"ש","hebrewNikud":"שֶׁ","translit":"ше","translitEn":"she","ru":"что, который","en":"that, which","pos":"conj","level":1,"emoji":"🔗","topic":"communication"},
+  {"hebrew":"אבל","hebrewNikud":"אֲבָל","translit":"аваль","translitEn":"aval","ru":"но","en":"but","pos":"conj","level":2,"emoji":"🔄","topic":"general"},
+  {"hebrew":"אז","hebrewNikud":"אָז","translit":"аз","translitEn":"az","ru":"тогда, значит","en":"then, so","pos":"conj","level":2,"emoji":"➡️","topic":"time"},
+  {"hebrew":"אם","hebrewNikud":"אִם","translit":"им","translitEn":"im","ru":"если","en":"if","pos":"conj","level":2,"emoji":"❓","topic":"general"},
+  {"hebrew":"גם","hebrewNikud":"גַּם","translit":"гам","translitEn":"gam","ru":"также, тоже","en":"also, too","pos":"conj","level":2,"emoji":"📎","topic":"general"},
+  {"hebrew":"כי","hebrewNikud":"כִּי","translit":"ки","translitEn":"ki","ru":"потому что","en":"because","pos":"conj","level":2,"emoji":"💡","topic":"communication"},
+  {"hebrew":"כדי","hebrewNikud":"כְּדֵי","translit":"кедэй","translitEn":"kedey","ru":"чтобы","en":"in order to","pos":"conj","level":3,"emoji":"🎯","topic":"general"},
+  {"hebrew":"כש","hebrewNikud":"כְּשֶׁ","translit":"кше","translitEn":"kshe","ru":"когда","en":"when","pos":"conj","level":3,"emoji":"⏰","topic":"time"},
+  {"hebrew":"לכן","hebrewNikud":"לָכֵן","translit":"лахен","translitEn":"lachen","ru":"поэтому","en":"therefore","pos":"conj","level":3,"emoji":"👉","topic":"communication"},
+  {"hebrew":"מאז","hebrewNikud":"מֵאָז","translit":"меаз","translitEn":"meaz","ru":"с тех пор как","en":"since","pos":"conj","level":3,"emoji":"📅","topic":"time"},
+  {"hebrew":"אלא","hebrewNikud":"אֶלָּא","translit":"эла","translitEn":"ela","ru":"а, но (после отрицания)","en":"but rather","pos":"conj","level":4,"emoji":"↩️","topic":"communication"},
+  {"hebrew":"כאשר","hebrewNikud":"כַּאֲשֶׁר","translit":"каашер","translitEn":"kaasher","ru":"когда","en":"when","pos":"conj","level":4,"emoji":"🕰️","topic":"time"},
+  {"hebrew":"אולם","hebrewNikud":"אוּלָם","translit":"улам","translitEn":"ulam","ru":"однако","en":"however","pos":"conj","level":5,"emoji":"🔀","topic":"communication"},
+  {"hebrew":"אך","hebrewNikud":"אַךְ","translit":"ах","translitEn":"ach","ru":"но, однако","en":"however, yet","pos":"conj","level":5,"emoji":"✋","topic":"communication"}
+]

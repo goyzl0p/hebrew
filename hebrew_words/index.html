@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5ede0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Иврит · слова</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8654d'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23fff' font-family='serif'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<script>
+(function(){var m=null;try{m=localStorage.getItem('hebrew_theme_v1');}catch(e){}if(m!=='dark'&&m!=='light'&&m!=='system')m='system';var t=m==='system'?((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'):m;document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap-top">
+    <div class="wrap-tools header-tools">
+      <button class="tool-btn" id="btn-keyboard" type="button" title="Клавиатура" aria-label="Клавиатура">⌨️</button>
+      <button class="tool-btn" id="btn-settings" type="button" title="Настройки" aria-label="Настройки">⚙️</button>
+    </div>
+    <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="wrap-head">
+    <div class="title" id="app-title">Иврит · слова</div>
+    <div class="wrap-word heb" dir="rtl">מילים</div>
+  </div>
+  <div class="wrap-rule"></div>
+  <div class="tabs">
+    <div class="tab active" id="tab-learn" data-i18n="tabLearn">Обучение</div>
+    <div class="tab" id="tab-review"><span data-i18n="tabReview">Проверка</span> (<span id="review-count">0</span>)</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0 / 0</div>
+  </div>
+</header>
+
+<main id="screen-learn" class="active">
+  <div class="filter-bar" id="filter-bar-learn"></div>
+  <div class="card" id="learn-card">
+    <div class="emoji" id="learn-emoji"></div>
+    <div class="en-label" id="learn-en"></div>
+    <div class="learn-translit" id="learn-translit" style="display:none;"></div>
+    <div class="cells" id="learn-cells"></div>
+    <div class="audio-row">
+      <button class="audio-btn" id="btn-audio-1">🔊 1.0x</button>
+      <button class="audio-btn" id="btn-audio-slow">🐢 0.75x</button>
+    </div>
+  </div>
+  <div class="empty" id="learn-empty" style="display:none;">
+    <div class="empty-icon">🎉</div>
+    <div class="empty-title" data-i18n="allCategoryTitle">Категория выучена</div>
+    <div class="empty-text" data-i18n="allCategoryText">Все слова этой категории выучены. Смените фильтр или сбросьте его.</div>
+    <button class="btn-primary" id="btn-learn-reset-filter" data-i18n="resetFilter" style="max-width:260px;">Сбросить фильтр</button>
+  </div>
+  <div class="info-line error-hint" id="learn-hint"></div>
+  <div class="info-line" data-i18n="learnSubtitle">Введи слово по буквам справа налево</div>
+</main>
+
+<main id="screen-review">
+  <div class="subtabs">
+    <div class="subtab active" id="subtab-train" data-i18n="subtabTrain">Тренировка</div>
+    <div class="subtab" id="subtab-words" data-i18n="subtabWords">Слова</div>
+    <div class="subtab" id="subtab-progress" data-i18n="subtabProgress">Прогресс</div>
+  </div>
+
+  <div id="review-train">
+    <div class="filter-bar" id="filter-bar-train"></div>
+    <div class="empty" id="review-empty">
+      <div class="empty-icon">📚</div>
+      <div class="empty-title" data-i18n="emptyReviewTitle">Пока нечего проверять</div>
+      <div class="empty-text" data-i18n="emptyReviewText">Сначала выучи хотя бы одно слово в режиме «Обучение». Затем здесь можно будет проверить свою память.</div>
+      <button class="btn-primary" id="btn-train-reset-filter" data-i18n="resetFilter" style="display:none; max-width:260px;">Сбросить фильтр</button>
+    </div>
+    <div id="review-content" style="display:none;">
+      <div class="train-info-line" id="train-info"></div>
+      <div class="card" id="review-card">
+        <div class="emoji" id="review-emoji"></div>
+        <div class="en-label" id="review-en"></div>
+        <div class="review-hebrew-prompt" id="review-hebrew-prompt" dir="rtl" lang="he" style="display:none;"></div>
+        <input class="review-input" id="review-input" lang="he" dir="rtl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="review-answer" id="review-answer"></div>
+        <button class="btn-primary" id="btn-check" data-i18n="check">Проверить</button>
+        <button class="audio-btn" id="btn-review-show" type="button" data-i18n="showAnswer" style="display:none; margin-top:10px; justify-content:center;">Показать ответ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="review-words" style="display:none; flex-direction:column;">
+    <div class="filter-bar" id="filter-bar-words"></div>
+    <div class="word-search-wrap">
+      <input class="word-search" id="word-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Поиск">
+      <button class="dict-btn word-sort" id="btn-sort" type="button">↕️</button>
+    </div>
+    <div class="dict-list" id="word-list"></div>
+    <div id="words-empty" class="empty" style="display:none;">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title" data-i18n="emptyWordsTitle">Ничего не найдено</div>
+      <div class="empty-text" data-i18n="emptyWordsText">Измени фильтр или поисковый запрос.</div>
+      <button class="btn-primary" id="btn-words-reset-filter" data-i18n="resetFilter" style="display:none; max-width:260px;">Сбросить фильтр</button>
+    </div>
+  </div>
+
+  <div id="review-progress" style="display:none; flex-direction:column;">
+    <div class="section-title" data-i18n="progressMapTitle">Карта по категориям</div>
+    <div class="map" id="progress-map"></div>
+    <div class="progress-stats" id="progress-stats"></div>
+    <div class="section-title" data-i18n="progressHistoryTitle">История</div>
+    <div class="chart-card">
+      <div class="chart-head"><span data-i18n="chartNew">Новые слова по дням</span><span id="chart-new-total"></span></div>
+      <div class="chart" id="chart-new"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head"><span data-i18n="chartAccuracy">Точность по дням</span><span id="chart-acc-total"></span></div>
+      <div class="chart" id="chart-acc"></div>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="filters-sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span data-i18n="filtersTitle">Фильтры</span>
+      <button class="sheet-close" id="filters-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section-title" data-i18n="posTitle">Часть речи</div>
+      <div class="pos-grid" id="filter-pos-grid"></div>
+      <div class="sheet-section-title" data-i18n="levelTitle">Уровень</div>
+      <div class="level-list" id="filter-level-list"></div>
+    </div>
+    <div class="sheet-actions" id="filter-actions"></div>
+    <button class="btn-primary" id="filter-apply" type="button">Показать</button>
+  </div>
+</div>
+
+<div class="sheet" id="settings-sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span data-i18n="settingsTitle">Настройки</span>
+      <button class="sheet-close" id="settings-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section-title" data-i18n="themeTitle">Тема</div>
+      <div class="seg" id="theme-seg">
+        <button type="button" data-theme-mode="light" data-i18n="themeLightShort">Светлая</button>
+        <button type="button" data-theme-mode="dark" data-i18n="themeDarkShort">Тёмная</button>
+        <button type="button" data-theme-mode="system" data-i18n="themeSystem">Системная</button>
+      </div>
+      <div class="sheet-section-title" data-i18n="displayTitle">Отображение</div>
+      <label class="setting-row">
+        <span data-i18n="settingEmoji">Эмодзи</span>
+        <input type="checkbox" id="set-emoji">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="setting-row">
+        <span data-i18n="settingTranslit">Транслитерация</span>
+        <input type="checkbox" id="set-translit">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <div class="sheet-section-title" data-i18n="langTitle">Язык интерфейса</div>
+      <div class="seg" id="lang-seg">
+        <button type="button" data-lang="ru">🇷🇺 Русский</button>
+        <button type="button" data-lang="en">🇺🇸 English</button>
+      </div>
+      <button class="btn-primary danger" id="btn-reset" data-i18n="reset">Сбросить прогресс</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="mode-sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span data-i18n="modeTitle">Режим</span>
+      <button class="sheet-close" id="mode-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section-title" data-i18n="directionTitle">Направление</div>
+      <div class="rev-mode-bar" id="rev-mode-bar">
+        <button class="pos-chip active" id="btn-dir-normal" type="button" data-i18n="dirNormal">Перевод → Иврит</button>
+        <button class="pos-chip" id="btn-dir-reverse" type="button" data-i18n="dirReverse">Иврит → Перевод</button>
+      </div>
+      <div class="sheet-section-title" id="script-title" data-i18n="scriptTitle" style="display:none;">Шрифт</div>
+      <div class="rev-script-bar" id="rev-script-bar" style="display:none;">
+        <button class="pos-chip active" id="btn-script-plain" type="button" data-i18n="scriptPlain">Обычный</button>
+        <button class="pos-chip" id="btn-script-nikud" type="button" data-i18n="scriptNikud">Никуд</button>
+        <button class="pos-chip" id="btn-script-cursive" type="button" data-i18n="scriptCursive">Прописной</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="keyboard" id="keyboard" aria-hidden="true">
+  <div class="keyboard-head">
+    <span class="keyboard-title" data-i18n="keyboardTitle">Клавиатура</span>
+    <button class="keyboard-close" id="btn-keyboard-close" type="button" aria-label="Скрыть клавиатуру">✕</button>
+  </div>
+  <div class="keyboard-grid" id="keyboard-grid" dir="rtl"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-hint" id="modal">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modal-emoji">🎉</div>
+    <div class="modal-title" id="modal-title">Отлично!</div>
+    <div class="modal-hebrew" id="modal-hebrew"></div>
+    <div class="modal-meaning" id="modal-meaning"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

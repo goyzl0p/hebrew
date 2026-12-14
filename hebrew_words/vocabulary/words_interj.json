@@ -1,0 +1,22 @@
+[
+  {"hebrew":"בבקשה","hebrewNikud":"בְּבַקָּשָׁה","translit":"бевакаша","translitEn":"bevakasha","ru":"пожалуйста","en":"please, you're welcome","pos":"interj","level":1,"emoji":"🤝","topic":"communication"},
+  {"hebrew":"בסדר","hebrewNikud":"בְּסֵדֶר","translit":"бесэдер","translitEn":"beseder","ru":"хорошо, ладно","en":"okay, alright","pos":"interj","level":1,"emoji":"👌","topic":"communication"},
+  {"hebrew":"סליחה","hebrewNikud":"סְלִיחָה","translit":"слиха","translitEn":"slicha","ru":"извините, простите","en":"sorry, excuse me","pos":"interj","level":1,"emoji":"🙇","topic":"communication"},
+  {"hebrew":"שלום","hebrewNikud":"שָׁלוֹם","translit":"шалом","translitEn":"shalom","ru":"привет, здравствуйте","en":"hello, hi","pos":"interj","level":1,"emoji":"👋","topic":"communication"},
+  {"hebrew":"תודה","hebrewNikud":"תּוֹדָה","translit":"тода","translitEn":"toda","ru":"спасибо","en":"thank you","pos":"interj","level":1,"emoji":"🙏","topic":"communication"},
+  {"hebrew":"אוי","hebrewNikud":"אוֹי","translit":"ой","translitEn":"oy","ru":"ой, увы","en":"oh, oops","pos":"interj","level":2,"emoji":"😮","topic":"emotions"},
+  {"hebrew":"ברור","hebrewNikud":"בָּרוּר","translit":"барур","translitEn":"barur","ru":"конечно, понятно","en":"of course, sure","pos":"interj","level":2,"emoji":"💯","topic":"communication"},
+  {"hebrew":"הלו","hebrewNikud":"הָלוֹ","translit":"хало","translitEn":"halo","ru":"алло","en":"hello (on the phone)","pos":"interj","level":2,"emoji":"📞","topic":"communication"},
+  {"hebrew":"חבל","hebrewNikud":"חֲבָל","translit":"хаваль","translitEn":"chaval","ru":"жаль","en":"what a pity, too bad","pos":"interj","level":2,"emoji":"😔","topic":"emotions"},
+  {"hebrew":"יופי","hebrewNikud":"יֹפִי","translit":"йофи","translitEn":"yofi","ru":"здорово, прекрасно","en":"great, nice","pos":"interj","level":2,"emoji":"🌟","topic":"emotions"},
+  {"hebrew":"להתראות","hebrewNikud":"לְהִתְרָאוֹת","translit":"лехитраот","translitEn":"lehitraot","ru":"до свидания","en":"goodbye, see you","pos":"interj","level":2,"emoji":"🤗","topic":"communication"},
+  {"hebrew":"רגע","hebrewNikud":"רֶגַע","translit":"рега","translitEn":"rega","ru":"минутку, подожди","en":"just a moment, wait","pos":"interj","level":2,"emoji":"✋","topic":"time"},
+  {"hebrew":"אחלה","hebrewNikud":"אַחְלָה","translit":"ахла","translitEn":"achla","ru":"супер, отлично","en":"awesome, great","pos":"interj","level":3,"emoji":"👍","topic":"emotions"},
+  {"hebrew":"לבריאות","hebrewNikud":"לַבְּרִיאוּת","translit":"лабриут","translitEn":"labriut","ru":"будь здоров","en":"bless you","pos":"interj","level":3,"emoji":"🤧","topic":"health"},
+  {"hebrew":"לחיים","hebrewNikud":"לְחַיִּים","translit":"лехаим","translitEn":"lechayim","ru":"за здоровье (тост)","en":"cheers","pos":"interj","level":3,"emoji":"🥂","topic":"food"},
+  {"hebrew":"סבבה","hebrewNikud":"סַבָּבָּה","translit":"сабаба","translitEn":"sababa","ru":"круто, окей","en":"cool, fine","pos":"interj","level":3,"emoji":"😎","topic":"communication"},
+  {"hebrew":"מעולה","hebrewNikud":"מְעֻלֶּה","translit":"меуле","translitEn":"meule","ru":"превосходно, отлично","en":"excellent","pos":"interj","level":4,"emoji":"🏆","topic":"emotions"},
+  {"hebrew":"תתחדש","hebrewNikud":"תִּתְחַדֵּשׁ","translit":"титхадеш","translitEn":"titchadesh","ru":"с обновкой","en":"enjoy your new thing","pos":"interj","level":4,"emoji":"🎁","topic":"shopping"},
+  {"hebrew":"הידד","hebrewNikud":"הֵידָד","translit":"хэйдад","translitEn":"heydad","ru":"ура","en":"hooray","pos":"interj","level":5,"emoji":"🎉","topic":"emotions"},
+  {"hebrew":"חלילה","hebrewNikud":"חָלִילָה","translit":"халила","translitEn":"chalila","ru":"не дай бог, отнюдь","en":"god forbid, no way","pos":"interj","level":5,"emoji":"🙅","topic":"communication"}
+]

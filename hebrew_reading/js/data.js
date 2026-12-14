@@ -1,0 +1,241 @@
+/* Interface strings and app constants. */
+(function () {
+  'use strict';
+
+  window.APP_DATA = {
+    levels: ['easy', 'normal', 'hard'],
+
+    defaults: {
+      sessionSize: 10,
+      startWithMistakes: true,
+      font: 'plain',
+      lang: 'ru'
+    },
+
+    i18n: {
+      ru: {
+        appTitle: 'Иврит · Чтение',
+        tabRead: 'Чтение',
+        tabTrain: 'Тренировка',
+        tabTranslate: 'Перевод',
+        tabProgress: 'Прогресс',
+        subMistakes: 'Ошибки',
+        subStats: 'Статистика',
+
+        themeDark: 'Тёмная тема',
+        themeLight: 'Светлая тема',
+        settings: 'Настройки',
+
+        fontLabel: 'Шрифт',
+        fontPlain: 'Печатный',
+        fontCursive: 'Прописной',
+
+        readLabel: 'Прочитано',
+        trainLabel: 'В тренажёре',
+
+        startReadTitle: 'Сессия чтения',
+        startReadIntro: 'Прочитай предложение с огласовками и запиши транслитерацию латиницей. Время считается, но не показывается.',
+        startTrainTitle: 'Сессия тренинга',
+        startTrainIntro: 'Те же предложения без огласовок. Вспомни гласные и запиши транслитерацию.',
+        startBtn: 'Начать',
+        startAgain: 'Ещё сессия',
+        startMistakes: 'Сначала ошибки: {n}',
+        startReview: 'Новых нет, будет повторение',
+        trainEmpty: 'Пока нечего тренировать. Сначала пройди предложения в «Чтении».',
+        translateEmpty: 'Нет предложений для перевода.',
+
+        counter: '{i} / {n}',
+        inputHint: 'Латиницей, слова через пробел',
+        check: 'Проверить',
+        next: 'Дальше',
+        listen: 'Прослушать',
+
+        correctTitle: 'Верно',
+        closeTitle: 'Почти',
+        wrongTitle: 'Неверно',
+        youTyped: 'Ты',
+        answerWas: 'Эталон',
+        translation: 'Перевод',
+        glossary: 'Слова',
+        seconds: '{s} с',
+        enterNext: 'Enter — дальше',
+
+        accept: 'Засчитать',
+        repeat: 'Повторить',
+
+        sessionDone: 'Сессия завершена',
+        cleanFirst: 'Чисто с первой попытки',
+        repeatsLabel: 'Повторов',
+        avgTime: 'Среднее время',
+        bestTime: 'Лучшее',
+        failedTitle: 'Не получилось:',
+        goMistakes: 'К ошибкам',
+
+        translateTitle: 'Что это значит?',
+        translateIntro: 'Выбери перевод предложения.',
+        translateDone: 'Верно',
+        translateFail: 'Неверно',
+        translateStats: 'Перевод: {ok} из {n}',
+
+        mistakesTitle: 'Работа над ошибками',
+        mistakesIntro: 'Ошибка закрывается сама после двух чистых проходов подряд.',
+        mistakesEmpty: 'Ошибок нет.',
+        repeatAll: 'Повторить все',
+        remove: 'Убрать',
+        failsCount: 'Провалов: {n}',
+        streakLabel: 'Чистых подряд: {n}',
+        modeRead: 'чтение',
+        modeTrain: 'тренировка',
+
+        statsTitle: 'Статистика',
+        statsEmpty: 'Пока нет данных. Начни с «Чтения».',
+        chartTitle: 'График времени',
+        chartIntro: 'Среднее время предложения по дням, последние 30 дней',
+        chartNoData: 'Пока нет чистых прочтений. Пройди одно предложение, и график появится.',
+        chartAria: 'График среднего времени чтения по дням',
+        totalRead: 'Прочитано предложений',
+        totalTrain: 'Пройдено в тренажёре',
+        accuracy: 'Точность',
+        avgAll: 'Среднее время',
+        bestAll: 'Лучшее время',
+        errorTypes: 'Типы ошибок',
+        topProblems: 'Проблемные предложения',
+        errVowel: 'Гласные',
+        errConsonant: 'Согласные',
+        errTypo: 'Опечатки',
+        errWord: 'Слова',
+        attemptsLabel: 'Попыток: {n}',
+
+        settingsTitle: 'Настройки',
+        sessionSize: 'Предложений в сессии',
+        startWithMistakes: 'Начинать сессию с ошибок',
+        resetProgress: 'Сбросить прогресс',
+        resetConfirm: 'Сбросить весь прогресс? Это нельзя отменить.',
+        clearMistakes: 'Очистить ошибки',
+        clearMistakesConfirm: 'Очистить список ошибок? Пройденные предложения останутся.',
+
+        toastLatin: 'Нужна латиница',
+        toastEmpty: 'Введи ответ',
+        toastMistakeClosed: 'Ошибка закрыта',
+        toastAccepted: 'Засчитано как «почти»',
+        toastNoVoice: 'Речь в этом браузере недоступна',
+
+        levelEasy: 'лёгкий',
+        levelNormal: 'средний',
+        levelHard: 'сложный'
+      },
+
+      en: {
+        appTitle: 'Hebrew · Reading',
+        tabRead: 'Reading',
+        tabTrain: 'Training',
+        tabTranslate: 'Translation',
+        tabProgress: 'Progress',
+        subMistakes: 'Mistakes',
+        subStats: 'Statistics',
+
+        themeDark: 'Dark theme',
+        themeLight: 'Light theme',
+        settings: 'Settings',
+
+        fontLabel: 'Font',
+        fontPlain: 'Print',
+        fontCursive: 'Cursive',
+
+        readLabel: 'Read',
+        trainLabel: 'In training',
+
+        startReadTitle: 'Reading session',
+        startReadIntro: 'Read the vocalised sentence and type the transliteration in Latin letters. Time is measured but not shown.',
+        startTrainTitle: 'Training session',
+        startTrainIntro: 'The same sentences without niqqud. Recall the vowels and type the transliteration.',
+        startBtn: 'Start',
+        startAgain: 'Another session',
+        startMistakes: 'Mistakes first: {n}',
+        startReview: 'Nothing new, this will be a review',
+        trainEmpty: 'Nothing to train yet. Pass some sentences in Reading first.',
+        translateEmpty: 'No sentences to translate.',
+
+        counter: '{i} / {n}',
+        inputHint: 'Latin letters, words separated by spaces',
+        check: 'Check',
+        next: 'Next',
+        listen: 'Listen',
+
+        correctTitle: 'Correct',
+        closeTitle: 'Almost',
+        wrongTitle: 'Wrong',
+        youTyped: 'You',
+        answerWas: 'Answer',
+        translation: 'Translation',
+        glossary: 'Words',
+        seconds: '{s} s',
+        enterNext: 'Enter — next',
+
+        accept: 'Accept',
+        repeat: 'Repeat',
+
+        sessionDone: 'Session complete',
+        cleanFirst: 'Clean on the first try',
+        repeatsLabel: 'Repeats',
+        avgTime: 'Average time',
+        bestTime: 'Best',
+        failedTitle: 'Not passed:',
+        goMistakes: 'To mistakes',
+
+        translateTitle: 'What does it mean?',
+        translateIntro: 'Pick the translation of the sentence.',
+        translateDone: 'Correct',
+        translateFail: 'Wrong',
+        translateStats: 'Translation: {ok} of {n}',
+
+        mistakesTitle: 'Working on mistakes',
+        mistakesIntro: 'A mistake closes by itself after two clean passes in a row.',
+        mistakesEmpty: 'No mistakes.',
+        repeatAll: 'Repeat all',
+        remove: 'Remove',
+        failsCount: 'Failures: {n}',
+        streakLabel: 'Clean in a row: {n}',
+        modeRead: 'reading',
+        modeTrain: 'training',
+
+        statsTitle: 'Statistics',
+        statsEmpty: 'No data yet. Start with Reading.',
+        chartTitle: 'Time chart',
+        chartIntro: 'Average sentence time per day, last 30 days',
+        chartNoData: 'No clean readings yet. Pass one sentence and the chart appears.',
+        chartAria: 'Chart of average reading time per day',
+        totalRead: 'Sentences read',
+        totalTrain: 'Passed in training',
+        accuracy: 'Accuracy',
+        avgAll: 'Average time',
+        bestAll: 'Best time',
+        errorTypes: 'Error types',
+        topProblems: 'Problem sentences',
+        errVowel: 'Vowels',
+        errConsonant: 'Consonants',
+        errTypo: 'Typos',
+        errWord: 'Words',
+        attemptsLabel: 'Attempts: {n}',
+
+        settingsTitle: 'Settings',
+        sessionSize: 'Sentences per session',
+        startWithMistakes: 'Start a session with mistakes',
+        resetProgress: 'Reset progress',
+        resetConfirm: 'Reset all progress? This cannot be undone.',
+        clearMistakes: 'Clear mistakes',
+        clearMistakesConfirm: 'Clear the mistake list? Passed sentences stay.',
+
+        toastLatin: 'Latin letters only',
+        toastEmpty: 'Type an answer',
+        toastMistakeClosed: 'Mistake closed',
+        toastAccepted: 'Accepted as almost',
+        toastNoVoice: 'Speech is not available in this browser',
+
+        levelEasy: 'easy',
+        levelNormal: 'normal',
+        levelHard: 'hard'
+      }
+    }
+  };
+})();
