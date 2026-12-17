@@ -2,21 +2,17 @@
 
 <img src="assets/hero.svg" width="100%" alt="Hebrew · Trainers">
 
-[![Live](https://img.shields.io/badge/live-open-c8654d?style=flat-square)](https://goyzl0p.github.io/hebrew_index/)
-![Trainers](https://img.shields.io/badge/trainers-4-2d7d8c?style=flat-square)
-![Offline](https://img.shields.io/badge/offline-yes-6b8e4e?style=flat-square)
+[![Open](https://img.shields.io/badge/open-trainers-C8654D?style=for-the-badge)](https://goyzl0p.github.io/hebrew/)
 
 </div>
 
-## Trainers
+| | Trainer | What it does |
+|:---:|:---|:---|
+| א | [Alphabet](https://goyzl0p.github.io/hebrew/alphabet/) | Letter names, sounds, niqqud and final forms |
+| ב | [576 Words](https://goyzl0p.github.io/hebrew/words/) | A1–A2 words with audio, filters and progress |
+| ה | [Pronouns](https://goyzl0p.github.io/hebrew/pronouns/) | Prepositional forms, roles, phrases and prefixes |
+| ק | [Reading](https://goyzl0p.github.io/hebrew/reading/) | Reading speed, transliteration and mistake review |
 
-- [Alphabet](https://goyzl0p.github.io/alphabet_trainer/) — names and sounds of 27 letters.
-- [576 Words](https://goyzl0p.github.io/hebrew_words/) — words, filters, audio, progress.
-- [Pronouns](https://goyzl0p.github.io/pronouns_trainer/) — roles, prepositions, prefixes.
-- [Reading](https://goyzl0p.github.io/hebrew_reading/) — reading speed and transliteration.
-
-## What is inside
-
-- One static page with cards and links.
-- RU/EN switch and theme.
-- No build, no dependencies.
+<div align="center">
+<sub>Offline · RU / EN · progress stays in your browser</sub>
+</div>
