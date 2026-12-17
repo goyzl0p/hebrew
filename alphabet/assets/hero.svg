@@ -3,6 +3,6 @@
   <rect x="1" y="1" width="1198" height="338" rx="23" fill="none" stroke="#e2d4bd" stroke-width="2"/>
   <text x="64" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="700" fill="#3d3528">Hebrew · Alphabet</text>
   <text x="64" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" fill="#8a7d68">Names and sounds of 27 Hebrew letters.</text>
-  <text x="64" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="600" fill="#2d7d8c">27 forms · 2 modes · timer · offline</text>
+  <text x="64" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="600" fill="#2d7d8c">27 forms · 2 modes · timer · no build</text>
   <text x="1010" y="240" font-family="serif" font-size="140" fill="#c8654d" opacity="0.14">א</text>
 </svg>

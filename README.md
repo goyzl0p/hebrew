@@ -14,5 +14,5 @@
 | ק | [Reading](https://goyzl0p.github.io/hebrew/reading/) | Reading speed, transliteration and mistake review |
 
 <div align="center">
-<sub>Offline · RU / EN · progress stays in your browser</sub>
+<sub>Static · RU / EN · progress stays in your browser</sub>
 </div>
