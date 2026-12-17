@@ -19,7 +19,7 @@
       pronounsDesc: 'Формы с предлогами, роли и фразы',
       readingName: 'Чтение',
       readingDesc: 'Скорость чтения, транслитерация и разбор ошибок',
-      footer: 'Локальные офлайн-тренажёры · прогресс хранится в браузере',
+      footer: 'Локальные тренажёры · прогресс хранится в браузере',
       themeDark: 'Тёмная тема',
       themeLight: 'Светлая тема'
     },
@@ -34,7 +34,7 @@
       pronounsDesc: 'Prepositional forms, roles and phrases',
       readingName: 'Reading',
       readingDesc: 'Reading speed, transliteration and mistake review',
-      footer: 'Local offline trainers · progress is stored in your browser',
+      footer: 'Local trainers · progress is stored in your browser',
       themeDark: 'Dark theme',
       themeLight: 'Light theme'
     }
