@@ -12,6 +12,7 @@
 | ב | [576 Words](https://goyzl0p.github.io/hebrew/words/) | A1–A2 words with audio, filters and progress |
 | ה | [Pronouns](https://goyzl0p.github.io/hebrew/pronouns/) | Prepositional forms, roles, phrases and prefixes |
 | ק | [Reading](https://goyzl0p.github.io/hebrew/reading/) | Reading speed, transliteration and mistake review |
+| ל | [Infinitives](https://goyzl0p.github.io/hebrew/verbs/) | Verb infinitive game with multiple-choice answers |
 
 <div align="center">
 <sub>Static · RU / EN · progress stays in your browser</sub>

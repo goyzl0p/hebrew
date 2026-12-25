@@ -19,6 +19,8 @@
       pronounsDesc: 'Формы с предлогами, роли и фразы',
       readingName: 'Чтение',
       readingDesc: 'Скорость чтения, транслитерация и разбор ошибок',
+      verbsName: 'Инфинитивы',
+      verbsDesc: 'Игра: выбери инфинитив глагола',
       footer: 'Локальные тренажёры · прогресс хранится в браузере',
       themeDark: 'Тёмная тема',
       themeLight: 'Светлая тема'
@@ -34,6 +36,8 @@
       pronounsDesc: 'Prepositional forms, roles and phrases',
       readingName: 'Reading',
       readingDesc: 'Reading speed, transliteration and mistake review',
+      verbsName: 'Infinitives',
+      verbsDesc: 'Game: choose the verb infinitive',
       footer: 'Local trainers · progress is stored in your browser',
       themeDark: 'Dark theme',
       themeLight: 'Light theme'
