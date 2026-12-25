@@ -23,5 +23,6 @@
 ## Notes
 
 - Uses all 90 verbs from the words pack.
+- Desktop shows a compact infinitive builder cheat sheet on the right.
 - RU / EN interface follows the language of the other trainers.
 - Progress stays in your browser and does not touch Words progress.
