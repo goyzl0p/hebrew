@@ -13,6 +13,7 @@
 | ה | [Pronouns](https://goyzl0p.github.io/hebrew/pronouns/) | Prepositional forms, roles, phrases and prefixes |
 | ק | [Reading](https://goyzl0p.github.io/hebrew/reading/) | Reading speed, transliteration and mistake review |
 | ל | [Infinitives](https://goyzl0p.github.io/hebrew/verbs/) | Verb infinitive game with multiple-choice answers |
+| ת | [Binyanim](https://goyzl0p.github.io/hebrew/binyanim/) | Verb binyan game with multiple-choice answers |
 
 <div align="center">
 <sub>Static · RU / EN · progress stays in your browser</sub>

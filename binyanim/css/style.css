@@ -1,0 +1,16 @@
+.binyan-options { grid-template-columns: 1fr 1fr; }
+.binyan-options .option {
+  font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  direction: ltr;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  min-height: 56px;
+}
+.binyan-answer { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 28px; }
+.feedback-rule {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 6px; font-weight: 700;
+}
+.feedback-rule .heb { font-size: 24px; line-height: 1.35; }
+.feedback-rule .arr { color: var(--muted); font-size: 15px; font-weight: 800; }

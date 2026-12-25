@@ -21,6 +21,8 @@
       readingDesc: 'Скорость чтения, транслитерация и разбор ошибок',
       verbsName: 'Инфинитивы',
       verbsDesc: 'Игра: выбери инфинитив глагола',
+      binyanimName: 'Биньяны',
+      binyanimDesc: 'Игра: определи биньян глагола',
       footer: 'Локальные тренажёры · прогресс хранится в браузере',
       themeDark: 'Тёмная тема',
       themeLight: 'Светлая тема'
@@ -38,6 +40,8 @@
       readingDesc: 'Reading speed, transliteration and mistake review',
       verbsName: 'Infinitives',
       verbsDesc: 'Game: choose the verb infinitive',
+      binyanimName: 'Binyanim',
+      binyanimDesc: 'Game: name the verb binyan',
       footer: 'Local trainers · progress is stored in your browser',
       themeDark: 'Dark theme',
       themeLight: 'Light theme'
