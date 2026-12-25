@@ -3,7 +3,9 @@
 
   var LS_STATS = 'hebrew_verbs_v1_stats';
   var LS_LANG = 'hebrew_verbs_v1_lang';
+  var LS_SETTINGS = 'hebrew_verbs_v1_settings';
   var LS_WORDS_LEARNED = 'hebrew_v3_learned';
+  var TIMER_SECONDS = 10;
 
   var VERBS = VOCABULARY.filter(function (w) { return w.pos === 'verb'; }).map(function (w) {
     var inf = VERB_INF[w.hebrew];
@@ -24,6 +26,9 @@
     };
   });
 
+  var REAL_INFINITIVES = {};
+  VERBS.forEach(function (v) { REAL_INFINITIVES[v.inf] = true; });
+
   var I18N = {
     ru: {
       appTitle: 'Иврит · инфинитивы',
@@ -37,10 +42,18 @@
       accuracy: 'Точность',
       correct: 'Верно!',
       wrong: 'Неверно',
+      timeUp: 'Время вышло',
       inWords: 'В словах',
       next: 'Дальше',
       reset: 'Сбросить прогресс инфинитивов',
       resetConfirm: 'Сбросить прогресс инфинитивов? Слова в разделе «Слова» не изменятся.',
+      settingsTitle: 'Настройки режима',
+      settingTimer: 'Таймер на вопрос (10 с)',
+      settingNikud: 'Никкуд',
+      settingTranslit: 'Транслитерация',
+      close: 'Закрыть',
+      settings: 'Настройки',
+      secondsShort: 'с',
       themeDark: 'Тёмная тема',
       themeLight: 'Светлая тема'
     },
@@ -56,28 +69,43 @@
       accuracy: 'Accuracy',
       correct: 'Correct!',
       wrong: 'Not quite',
+      timeUp: 'Time is up',
       inWords: 'In Words',
       next: 'Next',
       reset: 'Reset infinitive progress',
       resetConfirm: 'Reset infinitive progress? Words progress stays untouched.',
+      settingsTitle: 'Mode settings',
+      settingTimer: 'Timer per question (10 s)',
+      settingNikud: 'Niqqud',
+      settingTranslit: 'Transliteration',
+      close: 'Close',
+      settings: 'Settings',
+      secondsShort: 's',
       themeDark: 'Dark theme',
       themeLight: 'Light theme'
     }
   };
 
   var currentLang = 'ru';
+  var settings = { timer: false, nikud: true, translit: true };
   var stats = {};
   var poolMode = 'all';
   var current = null;
   var answered = false;
   var chosenKey = null;
+  var timedOut = false;
   var session = { ok: 0, total: 0, streak: 0 };
+  var timerId = null;
+  var timerDeadline = 0;
+  var timeLeft = TIMER_SECONDS;
 
   var sourceBar = document.getElementById('source-bar');
   var statsRow = document.getElementById('stats-row');
   var optionsBox = document.getElementById('options');
   var feedbackBox = document.getElementById('feedback');
   var themeBtn = document.getElementById('btn-theme');
+  var settingsBtn = document.getElementById('btn-settings');
+  var settingsSheet = document.getElementById('settings-sheet');
 
   function t(key) {
     var dict = I18N[currentLang] || I18N.ru;
@@ -109,9 +137,25 @@
   }
 
   function loadSettings() {
-    currentLang = readString(LS_LANG, 'ru') === 'en' ? 'en' : 'ru';
-    var saved = readJSON(LS_STATS, {});
-    stats = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    var ownLang = readString(LS_LANG, '');
+    if (ownLang !== 'en' && ownLang !== 'ru') {
+      var sharedLang = readString('hebrew_v3_lang', '');
+      if (sharedLang !== 'en' && sharedLang !== 'ru') sharedLang = readString('hebrew_index_lang_v1', '');
+      ownLang = (sharedLang === 'en' || sharedLang === 'ru') ? sharedLang : 'ru';
+    }
+    currentLang = ownLang === 'en' ? 'en' : 'ru';
+
+    var savedSettings = readJSON(LS_SETTINGS, {});
+    if (!savedSettings || typeof savedSettings !== 'object') savedSettings = {};
+    settings = {
+      timer: !!savedSettings.timer,
+      nikud: savedSettings.nikud !== false,
+      translit: savedSettings.translit !== false
+    };
+
+    var savedStats = readJSON(LS_STATS, {});
+    stats = savedStats && typeof savedStats === 'object' && !Array.isArray(savedStats) ? savedStats : {};
+
     var learned = readJSON(LS_WORDS_LEARNED, []);
     var learnedSet = {};
     if (Array.isArray(learned)) {
@@ -122,6 +166,10 @@
     });
   }
 
+  function saveSettings() {
+    writeJSON(LS_SETTINGS, settings);
+  }
+
   function shuffle(list) {
     for (var i = list.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -130,6 +178,106 @@
       list[j] = tmp;
     }
     return list;
+  }
+
+  function splitClusters(s) {
+    var out = [];
+    var re = /[\u05D0-\u05EA][\u0591-\u05BD\u05BF-\u05C7]*/g;
+    var m;
+    while ((m = re.exec(String(s)))) out.push(m[0]);
+    return out;
+  }
+
+  var FINAL_TO_REGULAR = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+  var REGULAR_TO_FINAL = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
+
+  function swapPair(base, pointed, i, j) {
+    var letters = base.slice();
+    var marks = pointed.slice();
+    var tmp = letters[i];
+    letters[i] = letters[j];
+    letters[j] = tmp;
+    tmp = marks[i];
+    marks[i] = marks[j];
+    marks[j] = tmp;
+    var last = letters.length - 1;
+    for (var k = 0; k < letters.length; k++) {
+      var map = k === last ? REGULAR_TO_FINAL : FINAL_TO_REGULAR;
+      letters[k] = (map[letters[k].charAt(0)] || letters[k].charAt(0)) + letters[k].slice(1);
+      marks[k] = (map[marks[k].charAt(0)] || marks[k].charAt(0)) + marks[k].slice(1);
+    }
+    return { letters: letters, marks: marks };
+  }
+
+  function pickTwo(start, length) {
+    if (length - start < 2) return null;
+    var i = start + Math.floor(Math.random() * (length - start));
+    var j = start + Math.floor(Math.random() * (length - start - 1));
+    if (j >= i) j++;
+    return [i, j];
+  }
+
+  function makeDistractors(verb) {
+    var base = splitClusters(verb.inf);
+    var pointed = splitClusters(verb.infNikud);
+    if (pointed.length !== base.length) pointed = base.slice();
+    var seen = {};
+    seen[verb.inf] = true;
+    var result = [];
+
+    function tryAdd(pair) {
+      if (!pair || pair.letters.length < 2) return false;
+      var inf = pair.letters.join('');
+      if (seen[inf] || REAL_INFINITIVES[inf]) return false;
+      seen[inf] = true;
+      result.push({
+        key: 'd' + result.length,
+        inf: inf,
+        infNikud: pair.marks.join(''),
+        correct: false
+      });
+      return true;
+    }
+
+    // Swap two root letters and keep the infinitive prefix ל in place.
+    for (var attempt = 0; attempt < 120 && result.length < 3; attempt++) {
+      var bodyPair = pickTwo(1, base.length);
+      if (!bodyPair) break;
+      tryAdd(swapPair(base, pointed, bodyPair[0], bodyPair[1]));
+    }
+    // Short words such as לתת have too few root swaps.
+    for (var fullAttempt = 0; fullAttempt < 120 && result.length < 3; fullAttempt++) {
+      var fullPair = pickTwo(0, base.length);
+      if (!fullPair) break;
+      tryAdd(swapPair(base, pointed, fullPair[0], fullPair[1]));
+    }
+
+    if (result.length < 3) {
+      // Last resort for very short words.
+      var others = shuffle(VERBS.filter(function (v) { return v.key !== verb.key; }));
+      for (var i = 0; i < others.length && result.length < 3; i++) {
+        var ov = others[i];
+        var ob = splitClusters(ov.inf);
+        var op = splitClusters(ov.infNikud);
+        if (op.length !== ob.length) op = ob.slice();
+        for (var oa = 0; oa < 20 && result.length < 3; oa++) {
+          var oPair = pickTwo(1, ob.length) || pickTwo(0, ob.length);
+          if (oPair) tryAdd(swapPair(ob, op, oPair[0], oPair[1]));
+        }
+      }
+    }
+
+    return result;
+  }
+
+  function buildOptions(verb) {
+    var out = [{
+      key: 'c',
+      inf: verb.inf,
+      infNikud: verb.infNikud,
+      correct: true
+    }].concat(makeDistractors(verb));
+    return shuffle(out);
   }
 
   function wordsCount() {
@@ -167,27 +315,13 @@
     return candidates[candidates.length - 1];
   }
 
-  function buildOptions(verb) {
-    var base = pool().filter(function (v) { return v.key !== verb.key; });
-    var sameLevel = shuffle(base.filter(function (v) { return v.level === verb.level; }));
-    var otherLevels = shuffle(base.filter(function (v) { return v.level !== verb.level; }));
-    var candidates = sameLevel.concat(otherLevels);
-    if (candidates.length < 3) {
-      // A small "learned in Words" pool still needs three distractors.
-      var used = {};
-      candidates.forEach(function (v) { used[v.key] = true; });
-      var rest = shuffle(VERBS.filter(function (v) { return v.key !== verb.key && !used[v.key]; }));
-      candidates = candidates.concat(rest);
-    }
-    var out = [verb].concat(candidates.slice(0, 3));
-    return shuffle(out);
-  }
-
   function newQuestion() {
     var verb = pickVerb();
     current = { verb: verb, options: buildOptions(verb) };
     answered = false;
     chosenKey = null;
+    timedOut = false;
+    timeLeft = TIMER_SECONDS;
   }
 
   function totals() {
@@ -219,6 +353,80 @@
     return currentLang === 'en' ? v.presentTrEn : v.presentTr;
   }
 
+  function displayPresent(v) {
+    return settings.nikud ? v.presentNikud : v.present;
+  }
+
+  function displayInf(v) {
+    return settings.nikud ? v.infNikud : v.inf;
+  }
+
+  function stopTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function renderTimer() {
+    var box = document.getElementById('timer-box');
+    if (!settings.timer || answered) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    document.getElementById('timer-text').textContent = Math.ceil(timeLeft) + ' ' + t('secondsShort');
+    document.getElementById('timer-fill').style.width = Math.max(0, Math.min(100, timeLeft / TIMER_SECONDS * 100)) + '%';
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (!settings.timer || answered) {
+      renderTimer();
+      return;
+    }
+    timeLeft = TIMER_SECONDS;
+    timerDeadline = Date.now() + TIMER_SECONDS * 1000;
+    renderTimer();
+    timerId = setInterval(function () {
+      if (answered) {
+        stopTimer();
+        renderTimer();
+        return;
+      }
+      timeLeft = Math.max(0, (timerDeadline - Date.now()) / 1000);
+      if (timeLeft <= 0) {
+        renderTimer();
+        onTimeout();
+        return;
+      }
+      renderTimer();
+    }, 100);
+  }
+
+  function noteWrong(v) {
+    var s = stats[v.key] || { ok: 0, bad: 0, streak: 0 };
+    s.bad = (s.bad || 0) + 1;
+    s.streak = 0;
+    session.total++;
+    session.streak = 0;
+    stats[v.key] = s;
+    writeJSON(LS_STATS, stats);
+  }
+
+  function onTimeout() {
+    if (answered) return;
+    stopTimer();
+    answered = true;
+    chosenKey = null;
+    timedOut = true;
+    noteWrong(current.verb);
+    renderChrome();
+    renderOptions();
+    renderFeedback();
+    renderTimer();
+  }
+
   function renderChrome() {
     var words = wordsCount();
     sourceBar.innerHTML =
@@ -241,14 +449,15 @@
   function renderPrompt() {
     var v = current.verb;
     document.getElementById('prompt-tag').textContent = v.fromWords ? t('learnedBadge') : t('packBadge');
-    document.getElementById('prompt-hebrew').textContent = v.presentNikud;
-    document.getElementById('prompt-translit').textContent = presentTranslitOf(v);
+    document.getElementById('prompt-hebrew').textContent = displayPresent(v);
+    var translit = document.getElementById('prompt-translit');
+    translit.hidden = !settings.translit;
+    translit.textContent = settings.translit ? presentTranslitOf(v) : '';
     document.getElementById('prompt-gloss').textContent = glossOf(v);
     document.getElementById('question-label').textContent = t('question');
   }
 
   function renderOptions() {
-    var v = current.verb;
     optionsBox.innerHTML = '';
     current.options.forEach(function (opt) {
       var btn = document.createElement('button');
@@ -257,10 +466,10 @@
       btn.dir = 'rtl';
       btn.lang = 'he';
       btn.dataset.key = opt.key;
-      btn.textContent = opt.infNikud;
+      btn.textContent = settings.nikud ? opt.infNikud : opt.inf;
       if (answered) {
         btn.disabled = true;
-        if (opt.key === v.key) btn.classList.add('correct');
+        if (opt.correct) btn.classList.add('correct');
         else if (opt.key === chosenKey) btn.classList.add('wrong');
       }
       optionsBox.appendChild(btn);
@@ -274,14 +483,21 @@
       return;
     }
     var v = current.verb;
-    var ok = chosenKey === v.key;
+    var ok = false;
+    current.options.forEach(function (opt) {
+      if (opt.key === chosenKey && opt.correct) ok = true;
+    });
     feedbackBox.hidden = false;
     feedbackBox.className = 'feedback ' + (ok ? 'ok' : 'bad');
-    document.getElementById('feedback-title').textContent = ok ? t('correct') : t('wrong');
-    document.getElementById('feedback-answer').textContent = v.infNikud;
-    document.getElementById('feedback-tr').textContent = translitOf(v);
-    document.getElementById('feedback-pair').textContent =
-      t('inWords') + ': ' + v.presentNikud + ' · ' + presentTranslitOf(v) + ' · ' + glossOf(v);
+    document.getElementById('feedback-title').textContent = timedOut ? t('timeUp') : (ok ? t('correct') : t('wrong'));
+    document.getElementById('feedback-answer').textContent = displayInf(v);
+    var tr = document.getElementById('feedback-tr');
+    tr.hidden = !settings.translit;
+    tr.textContent = settings.translit ? translitOf(v) : '';
+    var pair = t('inWords') + ': ' + displayPresent(v);
+    if (settings.translit) pair += ' · ' + presentTranslitOf(v);
+    pair += ' · ' + glossOf(v);
+    document.getElementById('feedback-pair').textContent = pair;
     document.getElementById('btn-next').textContent = t('next');
   }
 
@@ -290,38 +506,47 @@
     renderPrompt();
     renderOptions();
     renderFeedback();
+    renderTimer();
   }
 
   function choose(key) {
     if (answered) return;
+    var picked = null;
+    current.options.forEach(function (opt) {
+      if (opt.key === key) picked = opt;
+    });
+    if (!picked) return;
+    stopTimer();
     answered = true;
     chosenKey = key;
+    timedOut = false;
     var v = current.verb;
-    var ok = key === v.key;
-    var s = stats[v.key] || { ok: 0, bad: 0, streak: 0 };
-    if (ok) {
+    if (picked.correct) {
+      var s = stats[v.key] || { ok: 0, bad: 0, streak: 0 };
       s.ok = (s.ok || 0) + 1;
       s.streak = (s.streak || 0) + 1;
       session.ok++;
       session.streak++;
+      session.total++;
+      stats[v.key] = s;
+      writeJSON(LS_STATS, stats);
     } else {
-      s.bad = (s.bad || 0) + 1;
-      s.streak = 0;
-      session.streak = 0;
+      noteWrong(v);
     }
-    session.total++;
-    stats[v.key] = s;
-    writeJSON(LS_STATS, stats);
     renderChrome();
     renderOptions();
     renderFeedback();
+    renderTimer();
   }
 
-  function nextQuestion() {
+  function showNewQuestion() {
+    stopTimer();
     newQuestion();
     renderPrompt();
     renderOptions();
     renderFeedback();
+    renderTimer();
+    startTimer();
   }
 
   function applyTheme(theme, persist) {
@@ -338,11 +563,18 @@
 
   function applyLanguage() {
     document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var value = t(el.dataset.i18n);
+      if (value !== undefined) el.textContent = value;
+    });
     document.querySelectorAll('.flag-btn').forEach(function (b) {
       var active = b.dataset.lang === currentLang;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    settingsBtn.title = t('settings');
+    settingsBtn.setAttribute('aria-label', t('settings'));
+    document.getElementById('settings-close').setAttribute('aria-label', t('close'));
   }
 
   function setLang(code) {
@@ -351,6 +583,31 @@
     currentLang = code;
     writeString(LS_LANG, code);
     applyLanguage();
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+    renderAll();
+  }
+
+  function syncSettingsUI() {
+    document.getElementById('set-timer').checked = !!settings.timer;
+    document.getElementById('set-nikud').checked = !!settings.nikud;
+    document.getElementById('set-translit').checked = !!settings.translit;
+  }
+
+  function openSettings() {
+    syncSettingsUI();
+    settingsSheet.hidden = false;
+  }
+
+  function closeSettings() {
+    settingsSheet.hidden = true;
+  }
+
+  function onSettingChange() {
+    saveSettings();
+    if (!settings.timer) stopTimer();
+    if (settings.timer && !answered && timerId === null) {
+      startTimer();
+    }
     renderAll();
   }
 
@@ -362,26 +619,50 @@
     themeBtn.addEventListener('click', function () {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     });
+    settingsBtn.addEventListener('click', openSettings);
+    document.getElementById('settings-close').addEventListener('click', closeSettings);
+    settingsSheet.addEventListener('click', function (e) {
+      if (e.target === settingsSheet) closeSettings();
+    });
+    document.getElementById('set-timer').addEventListener('change', function (e) {
+      settings.timer = e.target.checked;
+      onSettingChange();
+    });
+    document.getElementById('set-nikud').addEventListener('change', function (e) {
+      settings.nikud = e.target.checked;
+      onSettingChange();
+    });
+    document.getElementById('set-translit').addEventListener('change', function (e) {
+      settings.translit = e.target.checked;
+      onSettingChange();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !settingsSheet.hidden) closeSettings();
+    });
     sourceBar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-source]');
       if (!b || b.disabled) return;
+      stopTimer();
       poolMode = b.dataset.source === 'words' ? 'words' : 'all';
       current = null;
       newQuestion();
       renderAll();
+      startTimer();
     });
     optionsBox.addEventListener('click', function (e) {
       var b = e.target.closest('.option');
       if (b) choose(b.dataset.key);
     });
-    document.getElementById('btn-next').addEventListener('click', nextQuestion);
+    document.getElementById('btn-next').addEventListener('click', showNewQuestion);
     document.getElementById('btn-reset').addEventListener('click', function () {
       if (!window.confirm(t('resetConfirm'))) return;
+      stopTimer();
       stats = {};
       session = { ok: 0, total: 0, streak: 0 };
       writeJSON(LS_STATS, stats);
       newQuestion();
       renderAll();
+      startTimer();
     });
   }
 
@@ -391,4 +672,5 @@
   bindEvents();
   newQuestion();
   renderAll();
+  startTimer();
 })();
